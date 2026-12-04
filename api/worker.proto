@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package worker.v1;
+
+option go_package = "example.com/grpc-deadline-poc/api;api";
+
+service Worker {
+  rpc DoWork(WorkRequest) returns (WorkResponse);
+}
+
+message WorkRequest {
+  int32 id = 1;
+}
+
+message WorkResponse {
+  int32 delay_ms = 1;
+}
